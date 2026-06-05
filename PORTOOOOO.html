@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Rahmi Nadia Kusmawati</title>
+    
+    <!-- Memuat Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi warna kustom Tailwind untuk tema Pink -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Google (Inter) & FontAwesome untuk Ikon -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+        }
+
+        /* Kelas untuk Animasi Scroll (Intersection Observer) */
+        .hide-animate {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .show-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Variasi delay animasi */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Kustom scrollbar bernuansa pink */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf2f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f472b6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #db2777;
+        }
+
+        /* Efek teks gradasi */
+        .text-gradient {
+            background: linear-gradient(to right, #db2777, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased overflow-x-hidden selection:bg-brand-300 selection:text-white">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm border-b border-brand-100" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold text-brand-600 tracking-tight">R<span class="text-brand-400">N.</span></a>
+                </div>
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Tentang</a>
+                    <a href="#pendidikan" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Pendidikan</a>
+                    <a href="#pengalaman" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Pengalaman</a>
+                    <a href="#skill" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Skill</a>
+                    <a href="#sertifikat" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Sertifikat</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-gradient-to-b from-brand-50 to-white">
+        <!-- Dekorasi Background -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-brand-200 blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 w-72 h-72 rounded-full bg-brand-300 blur-3xl opacity-30"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Teks Hero -->
+                <div class="text-center lg:text-left hide-animate">
+                    <span class="inline-block py-1 px-3 rounded-full bg-brand-100 text-brand-700 text-sm font-semibold mb-4 border border-brand-200">
+                        Mahasiswa Sistem Informasi
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
+                        Halo, Saya <br/>
+                        <span class="text-gradient">Rahmi Nadia Kusmawati</span>
+                    </h1>
+                    <p class="mt-4 text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Memiliki ketertarikan kuat dalam bidang teknologi dan bisnis digital. Siap beradaptasi, belajar, dan memberikan kontribusi positif di era digital.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#tentang" class="px-8 py-3 rounded-full bg-brand-500 text-white font-medium hover:bg-brand-600 transition-all shadow-lg shadow-brand-500/30 transform hover:-translate-y-1">
+                            Kenal Lebih Dekat
+                        </a>
+                        <a href="#kontak" class="px-8 py-3 rounded-full bg-white border border-brand-200 text-brand-600 font-medium hover:bg-brand-50 transition-all">
+                            Hubungi Saya
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Foto Profil Placeholder -->
+                <div class="relative mx-auto w-64 h-64 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] hide-animate delay-200">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-300 to-brand-100 rounded-[2rem] transform rotate-6 scale-105 shadow-xl transition-transform hover:rotate-12 duration-500"></div>
+                    <img src="foto nadia.jpeg" alt="Rahmi Nadia Kusmawati" class="absolute inset-0 w-full h-full object-cover rounded-[2rem] border-4 border-white shadow-lg z-10 transition-transform duration-500 hover:scale-[1.02]">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 hide-animate">
+                <h2 class="text-3xl font-bold text-slate-800">Tentang <span class="text-brand-500">Saya</span></h2>
+                <div class="w-16 h-1 bg-brand-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="bg-brand-50 rounded-3xl p-8 md:p-12 shadow-sm border border-brand-100 hide-animate delay-100 relative overflow-hidden">
+                <!-- Icon Quote dekoratif -->
+                <i class="fas fa-quote-left absolute top-8 left-8 text-6xl text-brand-200 opacity-50"></i>
+                
+                <p class="text-slate-700 leading-loose text-lg relative z-10 text-justify">
+                    Saya seorang mahasiswa dari <strong>Universitas Pamulang, Serang</strong>. Saya seorang yang memiliki ketertarikan kuat dalam bidang teknologi dan bisnis digital, dan mengambil langkah di program studi ini supaya saya memahami era digital ke masa depannya. Dengan menggabungkan pengetahuan teknis dari perkuliahan dan pengalaman terjun langsung di dunia operasional bisnis, saya selalu bersemangat untuk terus beradaptasi, belajar hal baru, dan memberikan kontribusi yang positif dalam setiap pekerjaan maupun tim.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pendidikan" class="py-20 bg-slate-50 border-t border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 hide-animate">
+                <h2 class="text-3xl font-bold text-slate-800">Riwayat <span class="text-brand-500">Pendidikan</span></h2>
+                <div class="w-16 h-1 bg-brand-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Wrapper Timeline -->
+            <div class="relative border-l-2 border-brand-200 ml-3 md:ml-6 space-y-12">
+                
+                <!-- Pendidikan 1: Kuliah -->
+                <div class="relative pl-8 md:pl-12 hide-animate">
+                    <div class="absolute w-6 h-6 bg-brand-500 rounded-full -left-[13px] top-1 border-4 border-slate-50 shadow"></div>
+                    <h3 class="text-xl font-bold text-slate-800">S1 Sistem Informasi – Universitas Pamulang, Serang</h3>
+                    <span class="inline-block py-1 px-3 mt-2 mb-3 bg-brand-100 text-brand-700 text-xs font-bold rounded-full">Sedang Menempuh</span>
+                    <p class="text-slate-600 leading-relaxed text-justify">
+                        Fokus mempelajari analisis data, pengembangan sistem, dan bagaimana teknologi diimplementasikan ke dalam bisnis digital. Membangun fondasi yang kuat untuk menganalisis kebutuhan sistem informasi di era modern dan merancang solusi teknologi yang relevan.
+                    </p>
+                </div>
+
+                <!-- Pendidikan 2: SMA -->
+                <div class="relative pl-8 md:pl-12 hide-animate delay-100">
+                    <div class="absolute w-6 h-6 bg-brand-400 rounded-full -left-[13px] top-1 border-4 border-slate-50 shadow"></div>
+                    <h3 class="text-xl font-bold text-slate-800">SMAN 4 Pandeglang</h3>
+                    <span class="inline-block py-1 px-3 mt-2 mb-3 bg-slate-200 text-slate-700 text-xs font-bold rounded-full">2022 – 2025</span>
+                    <p class="text-slate-600 leading-relaxed text-justify">
+                        Berlokasi di Menes, sekolah ini menyediakan lingkungan pendidikan formal dengan kurikulum nasional. Dilengkapi fasilitas pendukung akademik seperti laboratorium dan perpustakaan, serta memfasilitasi pengembangan bakat siswa melalui beragam kegiatan ekstrakurikuler. Berlokasi strategis di pinggir jalan raya Labuan-Pandeglang, menjadi pusat pembelajaran yang aksesibel dan kondusif.
+                    </p>
+                </div>
+
+                <!-- Pendidikan 3: SMP -->
+                <div class="relative pl-8 md:pl-12 hide-animate delay-200">
+                    <div class="absolute w-6 h-6 bg-brand-300 rounded-full -left-[13px] top-1 border-4 border-slate-50 shadow"></div>
+                    <h3 class="text-xl font-bold text-slate-800">SMP Negeri 2 Labuan</h3>
+                    <span class="inline-block py-1 px-3 mt-2 mb-3 bg-slate-200 text-slate-700 text-xs font-bold rounded-full">2019 – 2022</span>
+                    <p class="text-slate-600 leading-relaxed text-justify mb-2">
+                        Berperan sebagai fondasi penting bagi perkembangan akademik dan karakter siswa. Menyelenggarakan KBM berdasarkan kurikulum nasional untuk membekali kompetensi dasar, literasi, serta kedisiplinan.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-justify">
+                        Fasilitas penunjang mencakup ruang kelas memadai, sarana praktikum, dan perpustakaan. Aktif memberikan wadah pengembangan minat bakat melalui kegiatan ekstrakurikuler dalam bidang organisasi kesiswaan, keterampilan, maupun olahraga.
+                    </p>
+                </div>
+
+                <!-- Pendidikan 4: SD -->
+                <div class="relative pl-8 md:pl-12 hide-animate delay-300">
+                    <div class="absolute w-6 h-6 bg-brand-200 rounded-full -left-[13px] top-1 border-4 border-slate-50 shadow"></div>
+                    <h3 class="text-xl font-bold text-slate-800">SDN Serang 9</h3>
+                    <span class="inline-block py-1 px-3 mt-2 mb-3 bg-slate-200 text-slate-700 text-xs font-bold rounded-full">2013 – 2019</span>
+                    <p class="text-slate-600 leading-relaxed text-justify mb-2">
+                        Lembaga pendidikan dasar di Kota Serang yang berfokus pada pembentukan literasi dasar, numerasi, dan penanaman nilai budi pekerti yang kuat.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-justify">
+                        Lingkungan dirancang interaktif dengan area bermain dan perpustakaan sederhana. Menanamkan kedisiplinan dan kemandirian melalui kegiatan edukatif untuk memupuk potensi diri setiap siswa agar siap ke jenjang berikutnya.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="pengalaman" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 hide-animate">
+                <h2 class="text-3xl font-bold text-slate-800">Pengalaman <span class="text-brand-500">Kerja</span></h2>
+                <div class="w-16 h-1 bg-brand-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-xl shadow-brand-100/50 hide-animate hover:shadow-brand-200/50 transition-shadow duration-300">
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center flex-shrink-0 text-brand-500">
+                        <i class="fas fa-store text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Kasir & Staf F&B</h3>
+                        <p class="text-brand-600 font-medium mt-1 mb-4">Lazatto Citraland • 2026</p>
+                        <p class="text-slate-600 leading-relaxed text-justify">
+                            Bertanggung jawab penuh dalam mengelola alur transaksi keuangan secara akurat serta memastikan standar kualitas pelayanan makanan dan minuman terjaga dengan baik. Peran mencakup penanganan pembayaran tunai dan non-tunai, pengomunikasian promo produk kepada pelanggan, serta pengelolaan operasional harian (penyiapan pesanan, pemantauan stok, dan menjaga kebersihan). Terbiasa bekerja dalam ritme yang cepat, mampu memberikan rekomendasi menu secara persuasif, serta fokus memberikan pelayanan yang solutif dan tepat waktu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skill" class="py-20 bg-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 hide-animate">
+                <h2 class="text-3xl font-bold text-slate-800">Keahlian / <span class="text-brand-500">Skill</span></h2>
+                <div class="w-16 h-1 bg-brand-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Skill 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-brand-100 hide-animate hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-brand-100 rounded-full flex items-center justify-center mb-6 text-brand-600">
+                        <i class="fas fa-microphone-alt text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Public Speaking</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm text-justify">
+                        Memiliki kemampuan komunikasi publik yang baik, diasah langsung melalui pengalaman menjadi panitia di sebuah organisasi. Mampu menyampaikan informasi dengan jelas, memandu jalannya sebuah kegiatan, dan berkoordinasi secara lisan dengan berbagai pihak.
+                    </p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-brand-100 hide-animate delay-100 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-brand-100 rounded-full flex items-center justify-center mb-6 text-brand-600">
+                        <i class="fas fa-users text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Teamwork</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm text-justify">
+                        Mampu berkolaborasi secara efektif dan produktif untuk mencapai tujuan bersama. Terbiasa bekerja sama dengan berbagai divisi, menyelaraskan perbedaan pendapat, saling membantu, dan memastikan kelancaran acara/program kerja.
+                    </p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-brand-100 hide-animate delay-200 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-brand-100 rounded-full flex items-center justify-center mb-6 text-brand-600">
+                        <i class="fas fa-comments text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Komunikasi yang Baik</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm text-justify">
+                        Berpengalaman memimpin rapat evaluasi (Majelis Perwakilan Kelas), menjadi fasilitator yang menjembatani aspirasi siswa dengan pihak sekolah, serta mampu menyampaikan gagasan secara jelas, diplomatis, dan terstruktur.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sertifikat" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 hide-animate">
+                <h2 class="text-3xl font-bold text-slate-800">Galeri <span class="text-brand-500">Sertifikat</span></h2>
+                <p class="mt-4 text-slate-500">Pencapaian dan keikutsertaan dalam seminar serta pelatihan.</p>
+                <div class="w-16 h-1 bg-brand-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                
+                <!-- Sertifikat 1 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-md border border-slate-100 hide-animate">
+                    <img src="SEMINAR NASIONAL.jpeg" alt="Sertifikat 1" class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-white font-bold text-lg leading-tight mb-2">Seminar Nasional</h4>
+                        <p class="text-brand-200 text-sm">"UNBLOCKING DIGITAL POTENTIAL"</p>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 2 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-md border border-slate-100 hide-animate delay-100">
+                    <img src="KEAGAMAAN IV.jpeg" alt="Sertifikat 2" class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-white font-bold text-lg leading-tight mb-2">Seminar Keagamaan IV</h4>
+                        <p class="text-brand-200 text-sm line-clamp-2">"MEMBANGUN KECERDASAN SPIRITUAL dan EMOSIONAL MAHASISWA MELALUI PENGUATAN KARAKTER"</p>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 3 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-md border border-slate-100 hide-animate delay-200">
+                    <img src="KABAR VOL.9.jpeg" alt="Sertifikat 3" class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-white font-bold text-lg leading-tight mb-2">Kabar Vol. 9</h4>
+                        <p class="text-brand-200 text-sm">"Ide ke Inovasi"</p>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 4 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-md border border-slate-100 hide-animate delay-300">
+                    <img src="KABAR VOL.10.jpeg" alt="Sertifikat 4" class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-white font-bold text-lg leading-tight mb-2">Kabar Vol. 10</h4>
+                        <p class="text-brand-200 text-sm line-clamp-2">"OPTIMALISASI PENULISAN JURNAL YANG JELAS DAN TERSTRUKTUR"</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Panduan (bisa dihapus nanti) -->
+            <p class="text-center text-xs text-slate-400 mt-6">*Arahkan kursor / sentuh gambar untuk melihat detail judul sertifikat.</p>
+        </div>
+    </section>
+
+    <footer id="kontak" class="bg-slate-900 text-white py-12 border-t-4 border-brand-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center hide-animate">
+            <h2 class="text-2xl font-bold mb-6">Mari Terhubung</h2>
+            <p class="text-slate-400 mb-8 max-w-xl mx-auto">Jika Anda memiliki kesempatan, pertanyaan, atau ingin berdiskusi lebih lanjut, jangan ragu untuk menghubungi saya melalui Instagram.</p>
+            
+            <a href="https://instagram.com/rnkusma_" target="_blank" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-brand-600 to-brand-400 hover:from-brand-500 hover:to-brand-300 transition-all shadow-lg hover:shadow-brand-500/50">
+                <i class="fab fa-instagram text-2xl"></i>
+                <span class="font-medium tracking-wide">@rnkusma_</span>
+            </a>
+
+            <div class="mt-12 pt-8 border-t border-slate-800 text-slate-500 text-sm">
+                <p>&copy; 2026 Rahmi Nadia Kusmawati. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup Intersection Observer untuk memicu animasi saat elemen masuk ke viewport layar
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Animasi mulai saat 15% elemen terlihat
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Tambahkan kelas show-animate ketika terlihat
+                        entry.target.classList.add('show-animate');
+                        entry.target.classList.remove('hide-animate');
+                        // Berhenti memantau setelah animasi selesai berjalan sekali
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Ambil semua elemen dengan kelas hide-animate
+            const animatedElements = document.querySelectorAll('.hide-animate');
+            animatedElements.forEach((el) => {
+                observer.observe(el);
+            });
+
+            // Efek background Navbar ketika scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-md', 'bg-white/95');
+                    navbar.classList.remove('bg-white/80', 'shadow-sm');
+                } else {
+                    navbar.classList.add('bg-white/80', 'shadow-sm');
+                    navbar.classList.remove('shadow-md', 'bg-white/95');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
